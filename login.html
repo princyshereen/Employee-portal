@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Portal Login</title>
+
+    <style>
+        /* ===== BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #74c0fc, #63e6be);
+        }
+
+        /* ===== CARD ===== */
+        .login-card {
+            background: #b3e5fc;
+            padding: 45px 35px;
+            border-radius: 22px;
+            width: 340px;
+            text-align: center;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .login-card h1 {
+            font-size: 26px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #0c0c0c;
+        }
+
+        .login-card p {
+            font-size: 14px;
+            opacity: 0.75;
+            margin-bottom: 28px;
+        }
+
+        /* ===== ROLE BUTTONS ===== */
+        .role-btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            margin: 12px 0;
+            border: none;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            color: #fff;
+            background: linear-gradient(90deg, #4facfe, #00f2fe);
+            transition: 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .role-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+        }
+
+        /* ===== FOOTER TEXT ===== */
+        .footer-text {
+            margin-top: 22px;
+            font-size: 12px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-card">
+        <h1>Welcome</h1>
+        <p>Please select your role to continue</p>
+
+        <a href="elogin.html" class="role-btn">Employee Portal</a>
+        <a href="alogin.html" class="role-btn">Admin / HR Portal</a>
+        <a href="mlogin.html" class="role-btn">Manager Portal</a>
+
+        <div class="footer-text">
+            © 2026 Company Internal Portal
+        </div>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Dashboard</title>
+
+    <style>
+        /* ===== BASE (SAME AS LOGIN) ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #74c0fc, #63e6be);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            text-align: center;
+            font-size: 26px;
+            font-weight: 600;
+            color: #0c0c0c;
+        }
+
+        /* ===== MAIN ===== */
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+        /* ===== GRID (PROFESSIONAL 2x2) ===== */
+        .dashboard-cards {
+            width: 100%;
+            max-width: 850px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .card {
+            background: #b3e5fc;
+            border-radius: 20px;
+            padding: 25px;
+            min-height: 140px;
+            text-align: center;
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+            transition: 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 35px rgba(0, 0, 0, 0.25);
+        }
+
+        .card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        /* ===== FOOTER ===== */
+        .logout-footer {
+            display: block;
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            text-align: center;
+            padding: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .logout-footer:hover {
+            background: rgba(255, 255, 255, 0.45);
+        }
+
+        /* ===== MODALS (CSS-ONLY WITH :target) ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal:target {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #e3f2fd;
+            width: 90%;
+            max-width: 420px;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .modal-content h2 {
+            margin-bottom: 20px;
+        }
+
+        /* ===== FORM ===== */
+        .modal-content input,
+        .modal-content select,
+        .modal-content textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 12px;
+            border: none;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .modal-content textarea {
+            resize: none;
+        }
+
+        .modal-content button,
+        .modal-content .btn-link {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin-top: 12px;
+            border: none;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            background: linear-gradient(90deg, #4facfe, #00f2fe);
+            color: white;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .modal-content button.secondary,
+        .modal-content .btn-link.secondary {
+            background: #ccc;
+            color: #333;
+        }
+
+        /* ===== TABLE ===== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 10px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        th {
+            background: #90caf9;
+        }
+
+        td {
+            background: #e3f2fd;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>Employee Dashboard</header>
+
+    <main>
+        <div class="dashboard-cards">
+            <a href="#leaveModal" class="card">
+                <h3>Apply Leave</h3>
+                <p>Submit a leave request</p>
+            </a>
+
+            <a href="#profileModal" class="card">
+                <h3>View Profile</h3>
+                <p>Edit your personal details</p>
+            </a>
+
+            <a href="#attendanceModal" class="card">
+                <h3>Attendance</h3>
+                <p>View attendance records</p>
+            </a>
+
+            <a href="#leaveStatusModal" class="card">
+                <h3>Leave Status</h3>
+                <p>Track leave approvals</p>
+            </a>
+        </div>
+    </main>
+
+    <a href="login.html" class="logout-footer">Logout</a>
+
+    <!-- APPLY LEAVE -->
+    <div class="modal" id="leaveModal">
+        <div class="modal-content">
+            <h2>Apply Leave</h2>
+            <form action="#" method="get">
+                <input type="date" name="leaveDate" required>
+                <select name="leaveType" required>
+                    <option value="">Select Leave Type</option>
+                    <option>Sick Leave</option>
+                    <option>Casual Leave</option>
+                    <option>Earned Leave</option>
+                </select>
+                <textarea name="leaveReason" rows="3" placeholder="Reason" required></textarea>
+                <button type="submit">Submit</button>
+            </form>
+            <a href="#" class="secondary btn-link">Cancel</a>
+        </div>
+    </div>
+
+    <!-- PROFILE -->
+    <div class="modal" id="profileModal">
+        <div class="modal-content">
+            <h2>Profile</h2>
+            <form action="#" method="get">
+                <input type="text" name="pname" value="John Doe" readonly>
+                <input type="text" name="pid" value="EMP101" readonly>
+                <input type="text" name="pdept" value="IT" readonly>
+                <input type="email" name="pemail" value="john@example.com" readonly>
+            </form>
+            <a href="#" class="secondary btn-link">Close</a>
+        </div>
+    </div>
+
+    <!-- ATTENDANCE -->
+    <div class="modal" id="attendanceModal">
+        <div class="modal-content">
+            <h2>Attendance</h2>
+            <table>
+                <tr>
+                    <th>Date</th>
+                    <th>Status</th>
+                </tr>
+                <tr>
+                    <td>01-Jan</td>
+                    <td>Present</td>
+                </tr>
+                <tr>
+                    <td>02-Jan</td>
+                    <td>Absent</td>
+                </tr>
+                <tr>
+                    <td>03-Jan</td>
+                    <td>Present</td>
+                </tr>
+            </table>
+            <a href="#" class="btn-link">Close</a>
+        </div>
+    </div>
+
+    <!-- LEAVE STATUS -->
+    <div class="modal" id="leaveStatusModal">
+        <div class="modal-content">
+            <h2>Leave Status</h2>
+            <table>
+                <tr>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                </tr>
+                <tr>
+                    <td>05-Jan</td>
+                    <td>Sick</td>
+                    <td>Approved</td>
+                </tr>
+                <tr>
+                    <td>12-Jan</td>
+                    <td>Casual</td>
+                    <td>Pending</td>
+                </tr>
+            </table>
+            <a href="#" class="btn-link">Close</a>
+        </div>
+    </div>
+
+</body>
+
+</html>

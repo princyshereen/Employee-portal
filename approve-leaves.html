@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Leave Approvals</title>
+    <style>
+        body {
+            font-family: 'Segoe UI';
+            background: linear-gradient(135deg, #74c0fc, #63e6be);
+            margin: 0;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        main {
+            padding: 30px;
+            display: flex;
+            justify-content: center;
+        }
+
+        table {
+            width: 90%;
+            background: #e3f2fd;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background: #90caf9;
+        }
+
+        .approve {
+            background: #63e6be;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 8px;
+        }
+
+        .reject {
+            background: #ff6b6b;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>Leave Approvals</header>
+
+    <main>
+        <table>
+            <tr>
+                <th>Employee</th>
+                <th>Date</th>
+                <th>Type</th>
+                <th>Action</th>
+            </tr>
+            <tr>
+                <td>John Doe</td>
+                <td>05-Jan</td>
+                <td>Sick</td>
+                <td>
+                    <form action="#" method="get" style="display:inline;"><button type="submit"
+                            class="approve">Approve</button></form>
+                    <form action="#" method="get" style="display:inline;"><button type="submit"
+                            class="reject">Reject</button></form>
+                </td>
+            </tr>
+        </table>
+    </main>
+
+    <center><a href="admin-dashboard.html" style="text-decoration:none;"><button>← Back</button></a></center>
+
+</body>
+
+</html>
